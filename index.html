@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<script>
+try{
+  const p = new URLSearchParams(location.search);
+  const qt = p.get("theme");
+  const saved = (qt === "light" || qt === "dark") ? qt : localStorage.getItem("rental_suite_color_scheme");
+  document.querySelector('meta[name="color-scheme"]').content = saved || "light dark";
+}catch(e){}
+</script>
+<title>Rental Property &amp; Airbnb Schedule E Suite — Interactive Free Demo | Zeloura Design</title>
+<style>
+:root{
+  --bg-l:#F7F5F0; --bg-d:#0B1411;
+  --paper-l:#FFFFFF; --paper-d:#13211C;
+  --cream-l:#ECE8DF; --cream-d:#1A2C25;
+  --sand-l:#E4DDD0; --sand-d:#0E1B16;
+  --pine-l:#12352B; --pine-d:#34D399;
+  --pine-md-l:#1F5444; --pine-md-d:#10B981;
+  --pine-sf-l:#E3ECE8; --pine-sf-d:#163026;
+  --gold-l:#B88635; --gold-d:#E5C98B;
+  --gold-sf-l:#F6EFE0; --gold-sf-d:#292315;
+  --terra-l:#B8523F; --terra-d:#F87171;
+  --terra-sf-l:#F9E8E4; --terra-sf-d:#2E1816;
+  --text-l:#1D2623; --text-d:#EFF5F2;
+  --muted-l:#5F6B67; --muted-d:#9BB0A8;
+  --border-l:#D5CFC4; --border-d:#243B32;
+  --btn-txt-l:#FFFFFF; --btn-txt-d:#071913;
+
+  --bg:var(--bg-l); --paper:var(--paper-l); --cream:var(--cream-l); --sand:var(--sand-l);
+  --pine:var(--pine-l); --pine-md:var(--pine-md-l); --pine-sf:var(--pine-sf-l);
+  --gold:var(--gold-l); --gold-sf:var(--gold-sf-l);
+  --terra:var(--terra-l); --terra-sf:var(--terra-sf-l);
+  --text:var(--text-l); --muted:var(--muted-l); --border:var(--border-l); --btn-txt:var(--btn-txt-l);
+
+  @media (prefers-color-scheme:dark){
+    --bg:var(--bg-d); --paper:var(--paper-d); --cream:var(--cream-d); --sand:var(--sand-d);
+    --pine:var(--pine-d); --pine-md:var(--pine-md-d); --pine-sf:var(--pine-sf-d);
+    --gold:var(--gold-d); --gold-sf:var(--gold-sf-d);
+    --terra:var(--terra-d); --terra-sf:var(--terra-sf-d);
+    --text:var(--text-d); --muted:var(--muted-d); --border:var(--border-d); --btn-txt:var(--btn-txt-d);
+  }
+  @supports (color:light-dark(white,black)){
+    --bg:light-dark(var(--bg-l),var(--bg-d));
+    --paper:light-dark(var(--paper-l),var(--paper-d));
+    --cream:light-dark(var(--cream-l),var(--cream-d));
+    --sand:light-dark(var(--sand-l),var(--sand-d));
+    --pine:light-dark(var(--pine-l),var(--pine-d));
+    --pine-md:light-dark(var(--pine-md-l),var(--pine-md-d));
+    --pine-sf:light-dark(var(--pine-sf-l),var(--pine-sf-d));
+    --gold:light-dark(var(--gold-l),var(--gold-d));
+    --gold-sf:light-dark(var(--gold-sf-l),var(--gold-sf-d));
+    --terra:light-dark(var(--terra-l),var(--terra-d));
+    --terra-sf:light-dark(var(--terra-sf-l),var(--terra-sf-d));
+    --text:light-dark(var(--text-l),var(--text-d));
+    --muted:light-dark(var(--muted-l),var(--muted-d));
+    --border:light-dark(var(--border-l),var(--border-d));
+    --btn-txt:light-dark(var(--btn-txt-l),var(--btn-txt-d));
+  }
+
+  color-scheme: light dark;
+  accent-color: var(--pine-md);
+  scrollbar-color: var(--muted) var(--cream);
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]){ color-scheme: dark; }
+  &:has(> head > meta[name="color-scheme"][content="light"]){ color-scheme: light; }
+}
+@supports not (color:light-dark(white,black)){
+  :root:has(> head > meta[name="color-scheme"][content="dark"]){
+    --bg:var(--bg-d); --paper:var(--paper-d); --cream:var(--cream-d); --sand:var(--sand-d);
+    --pine:var(--pine-d); --pine-md:var(--pine-md-d); --pine-sf:var(--pine-sf-d);
+    --gold:var(--gold-d); --gold-sf:var(--gold-sf-d);
+    --terra:var(--terra-d); --terra-sf:var(--terra-sf-d);
+    --text:var(--text-d); --muted:var(--muted-d); --border:var(--border-d); --btn-txt:var(--btn-txt-d);
+  }
+  :root:has(> head > meta[name="color-scheme"][content="light"]){
+    --bg:var(--bg-l); --paper:var(--paper-l); --cream:var(--cream-l); --sand:var(--sand-l);
+    --pine:var(--pine-l); --pine-md:var(--pine-md-l); --pine-sf:var(--pine-sf-l);
+    --gold:var(--gold-l); --gold-sf:var(--gold-sf-l);
+    --terra:var(--terra-l); --terra-sf:var(--terra-sf-l);
+    --text:var(--text-l); --muted:var(--muted-l); --border:var(--border-l); --btn-txt:var(--btn-txt-l);
+  }
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.45;min-height:100vh}
+.topbar{background:var(--sand);border-bottom:3px solid var(--gold);padding:13px 22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20}
+.brand h1{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--pine);letter-spacing:-.2px}
+.brand p{font-size:12px;color:var(--muted);margin-top:2px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{border:none;border-radius:8px;padding:8px 13px;font-size:12.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:filter .15s}
+.btn:hover{filter:brightness(1.06)}
+.btn-pine{background:var(--pine);color:var(--btn-txt)}
+.btn-gold{background:var(--gold);color:#121614}
+.btn-terra{background:var(--terra);color:#fff}
+.btn-out{background:var(--paper);color:var(--text);border:1px solid var(--border)}
+select,input,textarea{font-family:inherit;font-size:13px;border:1px solid var(--border);border-radius:7px;padding:7px 9px;background:var(--paper);color:var(--text)}
+select:focus,input:focus,textarea:focus{outline:2px solid var(--pine-md);border-color:var(--pine)}
+
+.wrap{max-width:1320px;margin:0 auto;padding:16px 20px 60px}
+.scope-bar{background:var(--paper);border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:12px;padding:12px 16px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.scope-left{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.scope-lbl{font-size:11.5px;font-weight:800;letter-spacing:.6px;color:var(--muted);text-transform:uppercase}
+.pill-toggle{display:inline-flex;background:var(--cream);border-radius:8px;padding:3px;gap:3px;border:1px solid var(--border)}
+.pill-toggle button{border:none;background:transparent;color:var(--muted);padding:5px 10px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer}
+.pill-toggle button.active{background:var(--pine);color:var(--btn-txt)}
+
+.tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+.tab-btn{background:var(--paper);border:1px solid var(--border);color:var(--muted);padding:9px 14px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer}
+.tab-btn.active{background:var(--pine);color:var(--btn-txt);border-color:var(--pine)}
+.panel{display:none}.panel.active{display:block}
+
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--paper);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.kpi-h{font-size:10.5px;font-weight:800;letter-spacing:.7px;padding:6px 12px;text-transform:uppercase}
+.kpi-h.pine{background:var(--pine);color:var(--btn-txt)}
+.kpi-h.gold{background:var(--gold);color:#121614}
+.kpi-h.terra{background:var(--terra);color:#fff}
+.kpi-v{font-size:23px;font-weight:800;color:var(--text);padding:11px 12px 3px;font-variant-numeric:tabular-nums}
+.kpi-s{font-size:11.5px;color:var(--muted);padding:0 12px 10px}
+
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;margin-bottom:16px}
+.card{background:var(--paper);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin-bottom:16px}
+.card-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--cream)}
+.card-h h2{font-family:Georgia,serif;font-size:16.5px;color:var(--pine)}
+.badge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;display:inline-block}
+.b-pine{background:var(--pine-sf);color:var(--pine)}
+.b-gold{background:var(--gold-sf);color:var(--gold)}
+.b-terra{background:var(--terra-sf);color:var(--terra)}
+
+/* Accessible Responsive Table Container */
+.table-wrapper{overflow:auto;max-inline-size:100%;max-block-size:min(520px,75vh);container-type:inline-size;border:1px solid var(--cream);border-radius:8px}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+thead{position:sticky;inset-block-start:0;z-index:2}
+th{background:var(--cream);color:var(--text);font-weight:700;text-align:left;padding:9px 10px;border-bottom:2px solid var(--border);white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid var(--cream);vertical-align:middle}
+tr:hover td{background:var(--pine-sf)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+@container (width < 580px){
+  .stack-mob table,.stack-mob thead,.stack-mob tbody,.stack-mob tr,.stack-mob th,.stack-mob td{display:block}
+  .stack-mob thead{display:none}
+  .stack-mob tr{margin-block-end:10px;border:1px solid var(--border);border-radius:8px;padding:6px;background:var(--paper)}
+  .stack-mob td{border-bottom:1px dashed var(--cream);text-align:right;padding:5px 8px}
+  .stack-mob td::before{content:attr(data-label) ": ";float:left;font-weight:700;color:var(--muted)}
+}
+
+.donut-box{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.legend{display:flex;flex-direction:column;gap:6px;font-size:12.5px}
+.leg-item{display:flex;align-items:center;gap:7px}.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex-shrink:0}
+.alert-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:16px}
+.alert-item{background:var(--paper);border:1px solid var(--border);border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
+
+.form-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--border);align-items:end}
+.fg{display:flex;flex-direction:column;gap:3px}
+.fg label{font-size:11px;font-weight:700;color:var(--muted)}
+.del-btn{background:transparent;border:none;color:var(--terra);font-weight:800;cursor:pointer;font-size:14px;padding:3px 7px;border-radius:5px}
+.del-btn:hover{background:var(--terra-sf)}
+
+/* Native Dialog Top-Layer Guidance */
+dialog{margin:auto;border:1px solid var(--border);border-radius:14px;background:var(--paper);color:var(--text);padding:20px;max-width:620px;width:92vw;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+dialog:modal{overscroll-behavior:contain}
+dialog::backdrop{background:rgba(8,15,12,.62);backdrop-filter:blur(3px);overflow:hidden;overscroll-behavior:contain}
+.dlg-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--cream)}
+.dlg-h h1{font-family:Georgia,serif;font-size:18px;color:var(--pine)}
+.dlg-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+
+@media(max-width:560px){
+  .topbar{padding:10px 12px}.wrap{padding:10px 12px 50px}.brand h1{font-size:17px}
+  .kpi-grid{grid-template-columns:1fr 1fr;gap:8px}.kpi-v{font-size:18px}
+}
+@media print{
+  .topbar,.scope-bar,.tabs,.form-row,.btn,.del-btn{display:none!important}
+  .panel{display:none!important}
+  #panel-sched.panel{display:block!important}
+  .card{box-shadow:none;border-color:#ccc;break-inside:avoid}
+}
+
+.demo-banner{position:sticky;top:0;z-index:60;background:linear-gradient(90deg,#123329,#163F33,#123329);color:#FAF8F4;padding:9px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;font-size:12.5px;font-weight:600;border-bottom:2px solid #C6523B;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+.demo-banner .demo-cta{background:#C6523B;color:#fff;padding:5px 14px;border-radius:999px;font-size:12px;font-weight:800;text-decoration:none;transition:.15s;white-space:nowrap}
+.demo-banner .demo-cta:hover{background:#A9412D;transform:translateY(-1px)}
+.topbar{top:42px}
+@media(max-width:680px){.topbar{position:static}.demo-banner{font-size:11.5px;padding:8px 10px;text-align:center}}
+.demo-toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(120px);background:#122821;color:#FAF8F4;border:1.5px solid #C6523B;padding:12px 18px;border-radius:12px;font-size:13px;font-weight:600;box-shadow:0 12px 32px rgba(0,0,0,.35);z-index:999;display:flex;align-items:center;gap:12px;opacity:0;transition:transform .28s ease,opacity .28s ease;max-width:92vw}
+.demo-toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.demo-toast a{background:#C89B3C;color:#111917;padding:5px 12px;border-radius:999px;font-size:11.5px;font-weight:800;text-decoration:none;white-space:nowrap}
+.demo-footer{text-align:center;margin-top:26px;padding:18px;border-top:1px solid var(--border,#D8DFDA);font-size:12.5px;color:var(--muted,#5A6B63)}
+.demo-footer a{color:#C6523B;font-weight:800;text-decoration:none}
+.demo-footer a:hover{text-decoration:underline}
+@media print{.demo-banner,.demo-toast,.demo-footer{display:none!important}}
+</style>
+</head>
+<body>
+<div class="demo-banner">
+  <span>✨ Interactive Free Demo (2 test entries · resets on refresh · exports &amp; CSV import locked)</span>
+  <a class="demo-cta" href="https://www.etsy.com/shop/ZelouraDesign" target="_blank" rel="noopener">Get Full App + 12-Tab Excel/Sheets + Tax Binder on Etsy →</a>
+</div>
+
+
+<header class="topbar">
+  <div class="brand">
+    <h1>Rental Property, Airbnb &amp; Schedule E Suite</h1>
+    <p>100% Offline Interactive App &bull; 1 to 25+ Doors &bull; Zero Subscriptions</p>
+  </div>
+  <div class="controls">
+    <select id="currSel" aria-label="Currency">
+      <option value="$">$ USD</option>
+      <option value="£">£ GBP</option>
+      <option value="€">€ EUR</option>
+      <option value="CA$">CA$ CAD</option>
+      <option value="AU$">AU$ AUD</option>
+    </select>
+    <button type="button" class="btn btn-gold" id="openCsvBtn">+ Import Airbnb CSV</button>
+    <button type="button" class="btn btn-out" id="themeBtn" aria-label="Toggle color theme">Theme: System</button>
+    <button type="button" class="btn btn-out" id="exportBtn">🔒 Backup JSON</button>
+    <button type="button" class="btn btn-out" id="restoreDemoBtn" onclick="demoLock('Backup Restore')">🔒 Restore</button><input type="file" id="importJsonIn" accept=".json" hidden>
+    <button type="button" class="btn btn-out" id="loadSampleBtn">Sample</button>
+    <button type="button" class="btn btn-terra" id="openResetBtn">Start Blank</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- GLOBAL PORTFOLIO FILTER + STR MODE BAR -->
+  <section class="scope-bar" aria-label="Portfolio scope and accounting mode">
+    <div class="scope-left">
+      <span class="scope-lbl">Property Focus:</span>
+      <select id="propFilter" aria-label="Filter by property">
+        <option value="ALL">ALL PROPERTIES (Full Portfolio)</option>
+      </select>
+      <span id="scopeBadge" class="badge b-pine">Portfolio View</span>
+    </div>
+    <div class="scope-left">
+      <span class="scope-lbl">STR Month Split:</span>
+      <div class="pill-toggle" role="group" aria-label="Accounting basis">
+        <button type="button" id="modeCashBtn" class="active">Cash Basis (Tax)</button>
+        <button type="button" id="modeSplitBtn">Prorated Nights (Cross-Month)</button>
+      </div>
+      <span class="scope-lbl" style="margin-left:6px">Mileage in Line 6:</span>
+      <input type="checkbox" id="inclMilesChk" checked aria-label="Include mileage in Schedule E Line 6">
+    </div>
+  </section>
+
+  <!-- TABS -->
+  <nav class="tabs" aria-label="Primary sections">
+    <button type="button" class="tab-btn active" data-tab="dash">Dashboard</button>
+    <button type="button" class="tab-btn" data-tab="income">Rent &amp; Airbnb Bookings</button>
+    <button type="button" class="tab-btn" data-tab="str">Airbnb Occupancy &amp; ADR</button>
+    <button type="button" class="tab-btn" data-tab="expenses">Expenses (Sched E)</button>
+    <button type="button" class="tab-btn" data-tab="sched">IRS Schedule E Tax</button>
+    <button type="button" class="tab-btn" data-tab="props">Properties &amp; ROI</button>
+    <button type="button" class="tab-btn" data-tab="deal">Deal Underwriter</button>
+    <button type="button" class="tab-btn" data-tab="tenants">Tenants &amp; Maintenance</button>
+    <button type="button" class="tab-btn" data-tab="mileage">IRS Mileage</button>
+  </nav>
+
+  <!-- 1. DASHBOARD -->
+  <section id="panel-dash" class="panel active">
+    <div class="kpi-grid" id="dashKpis"></div>
+    <div class="alert-strip" id="dashAlerts"></div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-h">
+          <h2>Monthly Income vs Operating Expenses</h2>
+          <span class="badge b-pine" id="chartModeTag">Cash Basis</span>
+        </div>
+        <div id="barChartBox"></div>
+      </div>
+      <div class="card">
+        <div class="card-h">
+          <h2>Schedule E Expense Breakdown</h2>
+          <span class="badge b-gold">Lines 5–19</span>
+        </div>
+        <div class="donut-box">
+          <div id="donutBox"></div>
+          <div class="legend" id="donutLegend"></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-h">
+        <h2>Property Performance Snapshot</h2>
+        <span class="badge b-pine">Clean 1-Unit or Multi-Door</span>
+      </div>
+      <div class="table-wrapper stack-mob" tabindex="0" role="region" aria-labelledby="snapTblTitle">
+        <table id="snapTable"><caption id="snapTblTitle" hidden>Property Performance Snapshot</caption></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. RENT & BOOKING INCOME -->
+  <section id="panel-income" class="panel">
+    <div class="kpi-grid" id="incKpis"></div>
+    <div class="card">
+      <div class="card-h">
+        <h2>Rent &amp; Airbnb / VRBO Bookings</h2>
+        <div style="display:flex;gap:8px;align-items:center">
+          <span class="badge b-gold">Supports Jan 29–Feb 3 Cross-Month Stays</span>
+          <button type="button" class="btn btn-pine" id="openCsvBtn2">+ Import Airbnb / VRBO CSV</button>
+        </div>
+      </div>
+      <div class="table-wrapper stack-mob" tabindex="0" role="region" aria-labelledby="incTblTitle">
+        <table id="incTable"><caption id="incTblTitle" hidden>Rent and Booking Income</caption></table>
+      </div>
+      <form class="form-row" id="addIncForm">
+        <div class="fg"><label for="iIn">Check-In / Date</label><input type="date" id="iIn" required></div>
+        <div class="fg"><label for="iOut">Check-Out (STR)</label><input type="date" id="iOut"></div>
+        <div class="fg"><label for="iProp">Property</label><select id="iProp"></select></div>
+        <div class="fg"><label for="iChan">Channel</label><select id="iChan"><option>Long-Term Rent</option><option>Airbnb</option><option>VRBO</option><option>Direct Booking</option><option>Late Fee</option><option>Other</option></select></div>
+        <div class="fg"><label for="iGuest">Tenant / Guest</label><input type="text" id="iGuest" placeholder="Name" required></div>
+        <div class="fg"><label for="iBase">Rent / Nightly $</label><input type="number" id="iBase" step="0.01" required style="width:105px"></div>
+        <div class="fg"><label for="iClean">Cleaning $</label><input type="number" id="iClean" step="0.01" value="0" style="width:90px"></div>
+        <div class="fg"><label for="iFee">Host Fee $</label><input type="number" id="iFee" step="0.01" value="0" style="width:90px"></div>
+        <div class="fg"><label for="iStat">Status</label><select id="iStat"><option>Paid</option><option>Pending</option><option>Late / Overdue</option></select></div>
+        <button type="submit" class="btn btn-pine">+ Add Income</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 3. EXPENSES (SCHEDULE E) -->
+  <section id="panel-expenses" class="panel">
+    <div class="kpi-grid" id="expKpis"></div>
+    <div class="card">
+      <div class="card-h">
+        <h2>Itemized Expenses (IRS Schedule E Mapped)</h2>
+        <span class="badge b-pine">Tag "Shared / Portfolio" to Auto-Split</span>
+      </div>
+      <div class="table-wrapper stack-mob" tabindex="0" role="region" aria-labelledby="expTblTitle">
+        <table id="expTable"><caption id="expTblTitle" hidden>Itemized Expenses</caption></table>
+      </div>
+      <form class="form-row" id="addExpForm">
+        <div class="fg"><label for="eDate">Date</label><input type="date" id="eDate" required></div>
+        <div class="fg"><label for="eProp">Property</label><select id="eProp"></select></div>
+        <div class="fg"><label for="eCat">Schedule E Category</label><select id="eCat"></select></div>
+        <div class="fg"><label for="eVend">Vendor</label><input type="text" id="eVend" placeholder="Vendor / Payee" required></div>
+        <div class="fg"><label for="eDesc">Description</label><input type="text" id="eDesc" placeholder="Details"></div>
+        <div class="fg"><label for="eAmt">Amount $</label><input type="number" id="eAmt" step="0.01" required style="width:105px"></div>
+        <button type="submit" class="btn btn-pine">+ Add Expense</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 4. IRS SCHEDULE E TAX -->
+  <section id="panel-sched" class="panel">
+    <div class="kpi-grid" id="schKpis"></div>
+    <div class="card">
+      <div class="card-h">
+        <h2>IRS Form 1040 Schedule E — Official Line-by-Line Tax Summary</h2>
+        <button type="button" class="btn btn-gold" onclick="demoLock('CPA Schedule E PDF Print')">🔒 Print / Save CPA PDF</button>
+      </div>
+      <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="schTblTitle">
+        <table id="schTable"><caption id="schTblTitle" hidden>IRS Schedule E Tax Summary</caption></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PROPERTIES & ROI -->
+  <section id="panel-props" class="panel">
+    <div class="card">
+      <div class="card-h">
+        <h2>Registered Properties, Cap Rate &amp; Cash-on-Cash ROI</h2>
+        <span class="badge b-gold">Supports 1 to 25+ Properties</span>
+      </div>
+      <div class="table-wrapper stack-mob" tabindex="0" role="region" aria-labelledby="propTblTitle">
+        <table id="propTable"><caption id="propTblTitle" hidden>Properties and ROI</caption></table>
+      </div>
+      <form class="form-row" id="addPropForm">
+        <div class="fg"><label for="pName">Nickname</label><input type="text" id="pName" placeholder="e.g. Oak St Duplex" required></div>
+        <div class="fg"><label for="pType">Strategy</label><select id="pType"><option>Long-Term</option><option>Airbnb / STR</option><option>Multi-Unit / Duplex</option></select></div>
+        <div class="fg"><label for="pDoors">Doors</label><input type="number" id="pDoors" value="1" min="1" style="width:70px"></div>
+        <div class="fg"><label for="pBasis">Purchase Basis $</label><input type="number" id="pBasis" value="300000" style="width:115px"></div>
+        <div class="fg"><label for="pCash">Cash Invested $</label><input type="number" id="pCash" value="70000" style="width:110px"></div>
+        <div class="fg"><label for="pMort">Monthly P&amp;I $</label><input type="number" id="pMort" value="1500" style="width:100px"></div>
+        <div class="fg"><label for="pDep">Annual Deprec. $</label><input type="number" id="pDep" value="8700" style="width:105px"></div>
+        <button type="submit" class="btn btn-pine">+ Add Property</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 6. TENANTS & MAINTENANCE -->
+  <section id="panel-tenants" class="panel">
+    <div class="card">
+      <div class="card-h">
+        <h2>Tenant Rent Roll &amp; Overdue Alerts</h2>
+        <span class="badge b-terra">Click Status Badge to Toggle Paid / Late</span>
+      </div>
+      <div class="table-wrapper stack-mob" tabindex="0" role="region" aria-labelledby="tenTblTitle">
+        <table id="tenTable"><caption id="tenTblTitle" hidden>Tenant Rent Roll</caption></table>
+      </div>
+      <form class="form-row" id="addTenForm">
+        <div class="fg"><label for="tProp">Property / Unit</label><input type="text" id="tProp" placeholder="Unit" required></div>
+        <div class="fg"><label for="tName">Tenant</label><input type="text" id="tName" placeholder="Full Name" required></div>
+        <div class="fg"><label for="tEnd">Lease End</label><input type="date" id="tEnd" required></div>
+        <div class="fg"><label for="tRent">Monthly Rent $</label><input type="number" id="tRent" required style="width:105px"></div>
+        <div class="fg"><label for="tDep">Deposit Held $</label><input type="number" id="tDep" value="0" style="width:105px"></div>
+        <div class="fg"><label for="tStat">Pay Status</label><select id="tStat"><option>Current</option><option>Grace Period</option><option>Late &gt;5 Days</option></select></div>
+        <button type="submit" class="btn btn-pine">+ Add Tenant</button>
+      </form>
+    </div>
+    <div class="card">
+      <div class="card-h">
+        <h2>Maintenance Work Orders &amp; CapEx</h2>
+        <span class="badge b-pine">Deductible Repairs vs Depreciable CapEx</span>
+      </div>
+      <div class="table-wrapper stack-mob" tabindex="0" role="region" aria-labelledby="mntTblTitle">
+        <table id="mntTable"><caption id="mntTblTitle" hidden>Maintenance Work Orders</caption></table>
+      </div>
+      <form class="form-row" id="addMntForm">
+        <div class="fg"><label for="mDate">Date</label><input type="date" id="mDate" required></div>
+        <div class="fg"><label for="mProp">Property</label><select id="mProp"></select></div>
+        <div class="fg"><label for="mIssue">Work Order</label><input type="text" id="mIssue" placeholder="Issue description" required></div>
+        <div class="fg"><label for="mCost">Cost $</label><input type="number" id="mCost" step="0.01" value="0" style="width:95px"></div>
+        <div class="fg"><label for="mClass">Tax Class</label><select id="mClass"><option>Deductible Repair (Line 14)</option><option>Capital Improvement (CapEx)</option></select></div>
+        <div class="fg"><label for="mStat">Status</label><select id="mStat"><option>Open</option><option>In Progress</option><option>Completed</option></select></div>
+        <button type="submit" class="btn btn-pine">+ Add Order</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 7. IRS MILEAGE -->
+  <section id="panel-mileage" class="panel">
+    <div class="kpi-grid" id="milKpis"></div>
+    <div class="card">
+      <div class="card-h">
+        <h2>IRS Landlord Mileage Log (Schedule E Line 6)</h2>
+        <div class="fg" style="flex-direction:row;align-items:center;gap:6px">
+          <label for="mileRateIn" style="font-size:12px">IRS Rate ($/mi):</label>
+          <input type="number" id="mileRateIn" step="0.01" value="0.70" style="width:76px">
+        </div>
+      </div>
+      <div class="table-wrapper stack-mob" tabindex="0" role="region" aria-labelledby="milTblTitle">
+        <table id="milTable"><caption id="milTblTitle" hidden>IRS Mileage Log</caption></table>
+      </div>
+      <form class="form-row" id="addMilForm">
+        <div class="fg"><label for="mlDate">Date</label><input type="date" id="mlDate" required></div>
+        <div class="fg"><label for="mlProp">Property</label><select id="mlProp"></select></div>
+        <div class="fg"><label for="mlPurp">Purpose</label><input type="text" id="mlPurp" placeholder="Inspection / Supply Run" required></div>
+        <div class="fg"><label for="mlRoute">Route</label><input type="text" id="mlRoute" placeholder="Start -> Dest" required></div>
+        <div class="fg"><label for="mlMiles">Miles</label><input type="number" id="mlMiles" step="1" required style="width:85px"></div>
+        <button type="submit" class="btn btn-pine">+ Add Trip</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 8. AIRBNB OCCUPANCY & ADR -->
+  <section id="panel-str" class="panel">
+    <div class="kpi-grid" id="strKpis"></div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-h">
+          <h2>12-Month Cross-Month STR Performance</h2>
+          <span class="badge b-gold">Daily Proration (Jan 29–Feb 3 Exact)</span>
+        </div>
+        <div class="table-wrapper stack-mob" tabindex="0" role="region" aria-labelledby="strMoTitle">
+          <table id="strMoTable"><caption id="strMoTitle" hidden>Monthly STR Occupancy and ADR</caption></table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-h">
+          <h2>Booking Channel Mix</h2>
+          <span class="badge b-pine">Airbnb vs VRBO vs Direct</span>
+        </div>
+        <div class="table-wrapper stack-mob" tabindex="0" role="region" aria-labelledby="strChTitle">
+          <table id="strChTable"><caption id="strChTitle" hidden>Channel Breakdown</caption></table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. DEAL & BRRRR UNDERWRITER -->
+  <section id="panel-deal" class="panel">
+    <div class="kpi-grid" id="dealKpis"></div>
+    <div class="card">
+      <div class="card-h">
+        <h2>Acquisition &amp; Airbnb Deal Underwriter (DSCR, Cap Rate &amp; Cash-on-Cash)</h2>
+        <span class="badge b-gold">Live Interactive Simulator</span>
+      </div>
+      <div class="form-row" style="border-top:none;margin-top:0;padding-top:0">
+        <div class="fg"><label for="dPrice">Purchase Price</label><input type="number" id="dPrice" value="390000" step="1000"></div>
+        <div class="fg"><label for="dDown">Down Payment %</label><input type="number" id="dDown" value="20" step="1" style="width:95px"></div>
+        <div class="fg"><label for="dRehab">Closing + Rehab/Furnish</label><input type="number" id="dRehab" value="34000" step="500"></div>
+        <div class="fg"><label for="dRate">Interest Rate %</label><input type="number" id="dRate" value="6.75" step="0.125" style="width:95px"></div>
+        <div class="fg"><label for="dTerm">Loan Term (Yrs)</label><input type="number" id="dTerm" value="30" step="5" style="width:85px"></div>
+        <div class="fg"><label for="dRent">Est. Gross Monthly Rev</label><input type="number" id="dRent" value="4950" step="50"></div>
+        <div class="fg"><label for="dVac">Vacancy %</label><input type="number" id="dVac" value="3" step="1" style="width:80px"></div>
+        <div class="fg"><label for="dTaxIns">Annual Tax + Ins</label><input type="number" id="dTaxIns" value="6200" step="100"></div>
+        <div class="fg"><label for="dMaint">Annual Maint + Util</label><input type="number" id="dMaint" value="6600" step="100"></div>
+        <div class="fg"><label for="dMgmt">Mgmt / Host Fee %</label><input type="number" id="dMgmt" value="12" step="1" style="width:90px"></div>
+      </div>
+      <div id="dealSummaryBox" style="margin-top:16px"></div>
+    </div>
+  </section>
+</main>
+
+<!-- NATIVE LIGHT-DISMISS MODAL: 1-CLICK AIRBNB / VRBO CSV IMPORTER -->
+<dialog id="csvModal" closedby="any" aria-labelledby="csvModalTitle">
+  <div class="dlg-h">
+    <h1 id="csvModalTitle">1-Click Airbnb / VRBO CSV Importer</h1>
+    <button type="button" class="btn btn-out" id="closeCsvBtn">Close</button>
+  </div>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:10px">
+    Upload your Airbnb or VRBO earnings CSV (or paste rows below). Maps payouts, cleaning fees, host fees, check-in &amp; check-out dates straight into your ledger!
+  </p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+    <div class="fg" style="flex:1;min-width:160px"><label for="csvTargetProp">Assign To Property</label><select id="csvTargetProp"></select></div>
+    <div class="fg"><label for="csvChannel">Platform</label><select id="csvChannel"><option>Airbnb</option><option>VRBO</option><option>Direct Booking</option></select></div>
+    <div class="fg"><label>Upload .CSV File</label><input type="file" id="csvFileIn" accept=".csv,text/csv"></div>
+  </div>
+  <textarea id="csvPasteArea" rows="6" style="width:100%;font-family:monospace;font-size:12px" placeholder="Start Date,End Date,Guest,Gross Earnings,Cleaning Fee,Host Fee&#10;2027-01-29,2027-02-03,S. Patel,1550,165,51.45"></textarea>
+  <div class="dlg-actions">
+    <button type="button" class="btn btn-out" id="fillSampleCsvBtn">Load Sample Airbnb Rows</button>
+    <button type="button" class="btn btn-pine" id="runCsvImportBtn">Import Bookings Now</button>
+  </div>
+</dialog>
+
+<!-- NATIVE CONFIRMATION DIALOG: START BLANK -->
+<dialog id="resetModal" closedby="any" aria-labelledby="resetModalTitle">
+  <div class="dlg-h">
+    <h1 id="resetModalTitle">Start Fresh Blank Workspace?</h1>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted)">This clears the current demo data so you can enter your own properties, rents, and Schedule E expenses. You can restore the sample data or upload a JSON backup anytime.</p>
+  <form method="dialog" class="dlg-actions">
+    <button type="submit" value="cancel" class="btn btn-out" autofocus>Cancel</button>
+    <button type="submit" value="confirm" class="btn btn-terra">Yes, Clear All Data</button>
+  </form>
+</dialog>
+
+<div class="demo-footer">
+  Zeloura Design • Rental Property, Airbnb &amp; IRS Schedule E Interactive Demo •
+  <a href="https://www.etsy.com/shop/ZelouraDesign" target="_blank" rel="noopener">Unlock Full Offline App + 12-Tab Excel &amp; Google Sheets + 6-Pg Tax Binder on Etsy →</a>
+</div>
+<div id="demoToast" class="demo-toast"><span id="demoToastMsg"></span><a href="https://www.etsy.com/shop/ZelouraDesign" target="_blank" rel="noopener">Get Full Version →</a></div>
+<script>
+const SCHED_E_CATS = [
+  "Line 5: Advertising","Line 6: Auto & Travel","Line 7: Cleaning & Maintenance",
+  "Line 8: Commissions","Line 9: Insurance","Line 10: Legal & Professional",
+  "Line 11: Management Fees","Line 12: Mortgage Interest","Line 13: Other Interest",
+  "Line 14: Repairs","Line 15: Supplies","Line 16: Taxes (Property)",
+  "Line 17: Utilities","Line 18: Depreciation","Line 19: Other / HOA / Software",
+  "CapEx (Capital Improvement)"
+];
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const KEY = "rental_suite_v1";
+const IS_DEMO = true;
+const ETSY_URL = "https://www.etsy.com/shop/ZelouraDesign";
+const DEMO_MAX_ADDS = 2;
+let demoAddedCount = 0;
+let demoToastTimer = null;
+function showDemoToast(msg){
+  const el = document.getElementById("demoToast");
+  document.getElementById("demoToastMsg").textContent = msg;
+  el.classList.add("show");
+  clearTimeout(demoToastTimer);
+  demoToastTimer = setTimeout(()=>el.classList.remove("show"), 4200);
+}
+function demoLock(feature){
+  showDemoToast("🔒 " + feature + " is unlocked in the Full Version on Etsy!");
+}
+function checkDemoAddLimit(){
+  if(IS_DEMO && demoAddedCount >= DEMO_MAX_ADDS){
+    showDemoToast("🔒 Demo limit (2 test entries) reached — Get the full unlimited offline app on Etsy!");
+    return false;
+  }
+  if(IS_DEMO) demoAddedCount++;
+  return true;
+}
+
+function esc(s){
+  return String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+}
+
+function getSampleState(){
+  return {
+    curr:"$", mileRate:0.70, inclMiles:true, strSplit:false, filterProp:"ALL",
+    props:[
+      {id:"P01",name:"Austin Oak SFR",type:"Long-Term",doors:1,basis:295000,cash:68000,mort:1340,dep:8580,status:"Active"},
+      {id:"P02",name:"Blue Ridge Airbnb",type:"Airbnb / STR",doors:1,basis:345000,cash:84000,mort:1590,dep:10036,status:"Active"},
+      {id:"P03",name:"Nashville Duplex",type:"Multi-Unit / Duplex",doors:2,basis:395000,cash:92000,mort:1810,dep:11491,status:"Active"}
+    ],
+    income:[
+      ...MONTHS.map((_,m)=>({in:`2027-${String(m+1).padStart(2,"0")}-01`,out:"",prop:"Austin Oak SFR",chan:"Long-Term Rent",guest:"M. & E. Vance",base:2750,clean:0,fee:0,status:"Paid"})),
+      {in:"2027-01-06",out:"2027-01-11",prop:"Blue Ridge Airbnb",chan:"Airbnb",guest:"J. Whitaker",base:1450,clean:165,fee:48.45,status:"Paid"},
+      {in:"2027-01-16",out:"2027-01-21",prop:"Blue Ridge Airbnb",chan:"VRBO",guest:"L. Vance-Hall",base:1500,clean:165,fee:83.25,status:"Paid"},
+      {in:"2027-01-29",out:"2027-02-03",prop:"Blue Ridge Airbnb",chan:"Airbnb",guest:"S. Patel (Cross-Mo)",base:1550,clean:165,fee:51.45,status:"Paid"},
+      {in:"2027-02-12",out:"2027-02-17",prop:"Blue Ridge Airbnb",chan:"VRBO",guest:"K. Donovan",base:1480,clean:165,fee:82.25,status:"Paid"},
+      {in:"2027-02-21",out:"2027-02-26",prop:"Blue Ridge Airbnb",chan:"Airbnb",guest:"E. Holloway",base:1490,clean:165,fee:49.65,status:"Paid"},
+      {in:"2027-03-05",out:"2027-03-10",prop:"Blue Ridge Airbnb",chan:"Airbnb",guest:"T. Callahan",base:1600,clean:165,fee:52.95,status:"Paid"},
+      {in:"2027-03-19",out:"2027-03-25",prop:"Blue Ridge Airbnb",chan:"Direct Booking",guest:"B. Prescott",base:1860,clean:165,fee:0,status:"Paid"},
+      {in:"2027-04-08",out:"2027-04-14",prop:"Blue Ridge Airbnb",chan:"Direct Booking",guest:"M. Alvarez",base:1920,clean:165,fee:0,status:"Paid"},
+      {in:"2027-04-21",out:"2027-04-26",prop:"Blue Ridge Airbnb",chan:"Airbnb",guest:"C. Thornton",base:1650,clean:165,fee:54.45,status:"Paid"},
+      {in:"2027-05-07",out:"2027-05-12",prop:"Blue Ridge Airbnb",chan:"Airbnb",guest:"R. Lindqvist",base:1680,clean:165,fee:55.35,status:"Paid"},
+      {in:"2027-05-22",out:"2027-05-28",prop:"Blue Ridge Airbnb",chan:"VRBO",guest:"P. Dawson",base:2040,clean:165,fee:110.25,status:"Paid"},
+      {in:"2027-06-06",out:"2027-06-12",prop:"Blue Ridge Airbnb",chan:"Airbnb",guest:"D. Cho",base:2220,clean:165,fee:71.55,status:"Paid"},
+      {in:"2027-06-18",out:"2027-06-25",prop:"Blue Ridge Airbnb",chan:"Airbnb",guest:"S. Bellamy",base:2590,clean:165,fee:82.65,status:"Paid"},
+      {in:"2027-07-03",out:"2027-07-10",prop:"Blue Ridge Airbnb",chan:"VRBO",guest:"A. Brooks",base:2660,clean:165,fee:141.25,status:"Paid"},
+      {in:"2027-07-17",out:"2027-07-23",prop:"Blue Ridge Airbnb",chan:"Airbnb",guest:"N. Takahashi",base:2280,clean:165,fee:73.35,status:"Paid"},
+      {in:"2027-08-05",out:"2027-08-11",prop:"Blue Ridge Airbnb",chan:"Airbnb",guest:"C. Mercer",base:2160,clean:165,fee:69.75,status:"Paid"},
+      {in:"2027-08-19",out:"2027-08-24",prop:"Blue Ridge Airbnb",chan:"Direct Booking",guest:"W. Kensington",base:1800,clean:165,fee:0,status:"Paid"},
+      {in:"2027-09-10",out:"2027-09-15",prop:"Blue Ridge Airbnb",chan:"Airbnb",guest:"N. Foley",base:1620,clean:165,fee:53.55,status:"Paid"},
+      {in:"2027-09-23",out:"2027-09-28",prop:"Blue Ridge Airbnb",chan:"Airbnb",guest:"J. Ramirez",base:1650,clean:165,fee:54.45,status:"Paid"},
+      {in:"2027-10-08",out:"2027-10-15",prop:"Blue Ridge Airbnb",chan:"Airbnb",guest:"L. Kim",base:2730,clean:165,fee:86.85,status:"Paid"},
+      {in:"2027-10-20",out:"2027-10-26",prop:"Blue Ridge Airbnb",chan:"VRBO",guest:"G. Hoffman",base:2340,clean:165,fee:125.25,status:"Paid"},
+      {in:"2027-11-10",out:"2027-11-15",prop:"Blue Ridge Airbnb",chan:"Airbnb",guest:"K. Sinclair",base:1700,clean:165,fee:55.95,status:"Paid"},
+      {in:"2027-11-23",out:"2027-11-29",prop:"Blue Ridge Airbnb",chan:"Direct Booking",guest:"H. Sterling",base:2280,clean:165,fee:0,status:"Paid"},
+      {in:"2027-12-11",out:"2027-12-16",prop:"Blue Ridge Airbnb",chan:"Airbnb",guest:"T. Abbott",base:1850,clean:165,fee:60.45,status:"Paid"},
+      {in:"2027-12-22",out:"2027-12-28",prop:"Blue Ridge Airbnb",chan:"Airbnb",guest:"G. Wallace",base:2520,clean:165,fee:80.55,status:"Pending"},
+      ...MONTHS.map((_,m)=>({in:`2027-${String(m+1).padStart(2,"0")}-01`,out:"",prop:"Nashville Duplex",chan:"Long-Term Rent",guest:"Unit A: B. Carter",base:1725,clean:0,fee:0,status:"Paid"})),
+      ...MONTHS.map((_,m)=>({in:`2027-${String(m+1).padStart(2,"0")}-01`,out:"",prop:"Nashville Duplex",chan:"Long-Term Rent",guest:"Unit B: R. Gomez",base:1675,clean:0,fee:0,status:m===11?"Late / Overdue":"Paid"}))
+    ],
+    expenses:[
+      {date:"2027-01-15",prop:"Austin Oak SFR",cat:"Line 12: Mortgage Interest",vend:"Chase Home Finance",desc:"Q1 Mortgage Interest",amt:2450},
+      {date:"2027-02-10",prop:"Austin Oak SFR",cat:"Line 9: Insurance",vend:"State Farm Landlord",desc:"Annual Dwelling Policy",amt:1580},
+      {date:"2027-03-20",prop:"Austin Oak SFR",cat:"Line 14: Repairs",vend:"Apex Plumbing TX",desc:"Water heater valve repair",amt:415},
+      {date:"2027-04-12",prop:"Austin Oak SFR",cat:"Line 16: Taxes (Property)",vend:"Travis County",desc:"Property Tax 1st Half",amt:2450},
+      {date:"2027-07-18",prop:"Austin Oak SFR",cat:"Line 12: Mortgage Interest",vend:"Chase Home Finance",desc:"Q2-Q4 Mortgage Interest",amt:7200},
+      {date:"2027-10-15",prop:"Austin Oak SFR",cat:"Line 16: Taxes (Property)",vend:"Travis County",desc:"Property Tax 2nd Half",amt:2450},
+      {date:"2027-01-20",prop:"Blue Ridge Airbnb",cat:"Line 7: Cleaning & Maintenance",vend:"Mountain Shine",desc:"Turnover cleans Q1",amt:990},
+      {date:"2027-02-18",prop:"Blue Ridge Airbnb",cat:"Line 17: Utilities",vend:"Duke Energy + Fiber",desc:"H1 Electric & WiFi",amt:1480},
+      {date:"2027-04-15",prop:"Blue Ridge Airbnb",cat:"Line 15: Supplies",vend:"Amazon Business",desc:"Linens & guest supplies",amt:680},
+      {date:"2027-05-10",prop:"Blue Ridge Airbnb",cat:"Line 12: Mortgage Interest",vend:"Wells Fargo STR",desc:"H1 Mortgage Interest",amt:5900},
+      {date:"2027-06-12",prop:"Blue Ridge Airbnb",cat:"Line 5: Advertising",vend:"PriceLabs + Direct",desc:"Dynamic pricing & ads",amt:420},
+      {date:"2027-07-22",prop:"Blue Ridge Airbnb",cat:"Line 7: Cleaning & Maintenance",vend:"Mountain Shine",desc:"Peak turnovers + hot tub",amt:1840},
+      {date:"2027-08-14",prop:"Blue Ridge Airbnb",cat:"Line 9: Insurance",vend:"Proper Insurance",desc:"STR Commercial Policy",amt:2350},
+      {date:"2027-09-19",prop:"Blue Ridge Airbnb",cat:"Line 16: Taxes (Property)",vend:"Buncombe County",desc:"County & Lodging Tax",amt:3120},
+      {date:"2027-10-22",prop:"Blue Ridge Airbnb",cat:"Line 17: Utilities",vend:"Duke Energy + Fiber",desc:"H2 Electric & WiFi",amt:1540},
+      {date:"2027-11-14",prop:"Blue Ridge Airbnb",cat:"Line 12: Mortgage Interest",vend:"Wells Fargo STR",desc:"H2 Mortgage Interest",amt:5780},
+      {date:"2027-12-05",prop:"Blue Ridge Airbnb",cat:"CapEx (Capital Improvement)",vend:"TimberCraft Decking",desc:"Hot-tub cedar deck",amt:3800},
+      {date:"2027-01-25",prop:"Nashville Duplex",cat:"Line 11: Management Fees",vend:"Music City PM",desc:"8% Mgmt Q1",amt:816},
+      {date:"2027-02-20",prop:"Nashville Duplex",cat:"Line 14: Repairs",vend:"Volunteer HVAC",desc:"Unit B tune-up",amt:310},
+      {date:"2027-04-25",prop:"Nashville Duplex",cat:"Line 11: Management Fees",vend:"Music City PM",desc:"8% Mgmt Q2",amt:816},
+      {date:"2027-05-16",prop:"Nashville Duplex",cat:"Line 9: Insurance",vend:"Allstate Commercial",desc:"Duplex Policy",amt:1980},
+      {date:"2027-06-15",prop:"Nashville Duplex",cat:"Line 12: Mortgage Interest",vend:"Rocket Mortgage",desc:"H1 Mortgage Interest",amt:6850},
+      {date:"2027-07-25",prop:"Nashville Duplex",cat:"Line 11: Management Fees",vend:"Music City PM",desc:"8% Mgmt Q3",amt:816},
+      {date:"2027-09-10",prop:"Nashville Duplex",cat:"Line 16: Taxes (Property)",vend:"Davidson County",desc:"Annual Property Tax",amt:3650},
+      {date:"2027-10-25",prop:"Nashville Duplex",cat:"Line 11: Management Fees",vend:"Music City PM",desc:"8% Mgmt Q4",amt:816},
+      {date:"2027-11-20",prop:"Nashville Duplex",cat:"Line 12: Mortgage Interest",vend:"Rocket Mortgage",desc:"H2 Mortgage Interest",amt:6710},
+      {date:"2027-12-08",prop:"Nashville Duplex",cat:"Line 17: Utilities",vend:"Metro Water TN",desc:"Water & trash",amt:960},
+      {date:"2027-03-10",prop:"Shared / Portfolio",cat:"Line 10: Legal & Professional",vend:"Horizon Tax CPA",desc:"Schedule E & LLC Tax Prep",amt:950},
+      {date:"2027-06-01",prop:"Shared / Portfolio",cat:"Line 9: Insurance",vend:"Chubb Umbrella",desc:"$2M Landlord Umbrella",amt:640},
+      {date:"2027-08-12",prop:"Shared / Portfolio",cat:"Line 19: Other / HOA / Software",vend:"DocuSign / Software",desc:"E-sign & bookkeeping",amt:240}
+    ],
+    tenants:[
+      {prop:"Austin Oak SFR",name:"Marcus & Elena Vance",end:"2027-05-31",rent:2750,dep:2750,status:"Current"},
+      {prop:"Nashville Duplex (Unit A)",name:"Brandon Carter",end:"2027-07-31",rent:1725,dep:1725,status:"Current"},
+      {prop:"Nashville Duplex (Unit B)",name:"Rosa Gomez",end:"2027-01-25",rent:1675,dep:1675,status:"Late >5 Days"}
+    ],
+    maint:[
+      {date:"2027-03-20",prop:"Austin Oak SFR",issue:"Water heater anode & valve",cost:415,cls:"Deductible Repair (Line 14)",status:"Completed"},
+      {date:"2027-02-20",prop:"Nashville Duplex",issue:"Unit B HVAC capacitor",cost:310,cls:"Deductible Repair (Line 14)",status:"Completed"},
+      {date:"2027-12-05",prop:"Blue Ridge Airbnb",issue:"Cedar hot-tub deck expansion",cost:3800,cls:"Capital Improvement (CapEx)",status:"Completed"},
+      {date:"2027-12-06",prop:"Nashville Duplex",issue:"Unit A kitchen P-trap drip",cost:0,cls:"Deductible Repair (Line 14)",status:"Open"}
+    ],
+    miles:[
+      {date:"2027-01-20",prop:"Blue Ridge Airbnb",purpose:"Turnover Check",route:"Home -> 88 Pinecrest Rd RT",miles:146},
+      {date:"2027-03-20",prop:"Austin Oak SFR",purpose:"Repair Supply Run",route:"Home -> Home Depot -> Oak SFR",miles:38},
+      {date:"2027-05-12",prop:"Nashville Duplex",purpose:"Spring Inspection",route:"Office -> 1904 Cedar Ave RT",miles:64},
+      {date:"2027-08-14",prop:"Blue Ridge Airbnb",purpose:"Inventory Audit",route:"Home -> Asheville Cabin RT",miles:146},
+      {date:"2027-10-08",prop:"Austin Oak SFR",purpose:"Fall Filter Swap",route:"Home -> Austin Oak -> Bank",miles:29}
+    ]
+  };
+}
+
+let state = getSampleState();
+function save(){ if(!IS_DEMO){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} } }
+function fmt(n){
+  const v = Number(n)||0, neg = v < 0;
+  const abs = Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:0,maximumFractionDigits:0});
+  return (neg?"-":"") + state.curr + abs;
+}
+function fmt2(n){
+  const v = Number(n)||0, neg = v < 0;
+  const abs = Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+  return (neg?"-":"") + state.curr + abs;
+}
+
+function activeDoorsTotal(){
+  return state.props.filter(p=>p.status==="Active").reduce((s,p)=>s+(Number(p.doors)||1),0) || 1;
+}
+function propShare(propName){
+  if(state.filterProp==="ALL") return 1;
+  const p = state.props.find(x=>x.name===propName);
+  if(!p || p.status!=="Active") return 0;
+  return (Number(p.doors)||1)/activeDoorsTotal();
+}
+
+/* Prorate an income row across months [0..11] if Cross-Month Split is enabled */
+function incomeByMonth(row){
+  const arr = Array(12).fill(0);
+  const net = (Number(row.base)||0) + (Number(row.clean)||0) - (Number(row.fee)||0);
+  if(!row.in) return arr;
+  const d1 = new Date(row.in+"T00:00:00");
+  if(!state.strSplit || !row.out){
+    const m = d1.getMonth();
+    if(m>=0 && m<12) arr[m] += net;
+    return arr;
+  }
+  const d2 = new Date(row.out+"T00:00:00");
+  const nights = Math.max(1, Math.round((d2-d1)/86400000));
+  for(let i=0;i<nights;i++){
+    const dt = new Date(d1.getTime() + i*86400000);
+    const m = dt.getMonth();
+    if(m>=0 && m<12) arr[m] += net/nights;
+  }
+  return arr;
+}
+
+function computeStats(){
+  const f = state.filterProp;
+  const activeProps = f==="ALL" ? state.props : state.props.filter(p=>p.name===f);
+  const incRows = f==="ALL" ? state.income : state.income.filter(r=>r.prop===f);
+  const mInc = Array(12).fill(0), mExp = Array(12).fill(0);
+  let grossRents = 0, platformFees = 0, cleaningFees = 0, netIncome = 0;
+
+  incRows.forEach(r=>{
+    const g = (Number(r.base)||0)+(Number(r.clean)||0);
+    grossRents += g;
+    platformFees += (Number(r.fee)||0);
+    cleaningFees += (Number(r.clean)||0);
+    netIncome += (g - (Number(r.fee)||0));
+    const mb = incomeByMonth(r);
+    mb.forEach((v,idx)=>{ mInc[idx]+=v; });
+  });
+
+  const share = f==="ALL" ? 1 : propShare(f);
+  const byCat = {};
+  SCHED_E_CATS.forEach(c=>byCat[c]=0);
+  let totalOpEx = 0, totalCapEx = 0, mortInt = 0;
+
+  state.expenses.forEach(e=>{
+    let w = 0;
+    if(f==="ALL") w = 1;
+    else if(e.prop===f) w = 1;
+    else if(e.prop==="Shared / Portfolio") w = share;
+    if(!w) return;
+    const amt = (Number(e.amt)||0)*w;
+    if(e.cat==="CapEx (Capital Improvement)"){ totalCapEx += amt; return; }
+    if(e.cat==="Line 18: Depreciation"){ byCat[e.cat]+=amt; return; }
+    byCat[e.cat] = (byCat[e.cat]||0) + amt;
+    totalOpEx += amt;
+    if(e.cat==="Line 12: Mortgage Interest") mortInt += amt;
+    if(e.date){
+      const m = new Date(e.date+"T00:00:00").getMonth();
+      if(m>=0 && m<12) mExp[m] += amt;
+    }
+  });
+
+  const milRows = f==="ALL" ? state.miles : state.miles.filter(m=>m.prop===f);
+  const totalMiles = milRows.reduce((s,m)=>s+(Number(m.miles)||0),0);
+  const mileDeduction = totalMiles * (Number(state.mileRate)||0.70);
+
+  const noi = netIncome - totalOpEx;
+  const annDebt = activeProps.filter(p=>p.status==="Active").reduce((s,p)=>s+(Number(p.mort)||0)*12,0);
+  const cashFlow = noi + mortInt - annDebt;
+  const basis = activeProps.filter(p=>p.status==="Active").reduce((s,p)=>s+(Number(p.basis)||0),0);
+  const capRate = basis>0 ? noi/basis : 0;
+  const dep = activeProps.filter(p=>p.status==="Active").reduce((s,p)=>s+(Number(p.dep)||0),0) + (byCat["Line 18: Depreciation"]||0);
+  const schedEExpenses = totalOpEx + platformFees + (state.inclMiles ? mileDeduction : 0);
+  const schedENet = grossRents - schedEExpenses - dep;
+
+  return {grossRents,platformFees,cleaningFees,netIncome,totalOpEx,totalCapEx,noi,annDebt,cashFlow,capRate,dep,schedEExpenses,schedENet,byCat,mInc,mExp,totalMiles,mileDeduction};
+}
+
+function renderDropdowns(){
+  const pf = document.getElementById("propFilter");
+  const cur = state.filterProp;
+  pf.innerHTML = `<option value="ALL">ALL PROPERTIES (${state.props.length} Registered)</option>` +
+    state.props.map(p=>`<option value="${esc(p.name)}">${esc(p.name)} (${esc(p.type)})</option>`).join("");
+  pf.value = state.props.some(p=>p.name===cur) ? cur : "ALL";
+  state.filterProp = pf.value;
+
+  const propOpts = state.props.map(p=>`<option value="${esc(p.name)}">${esc(p.name)}</option>`).join("");
+  ["iProp","mProp","mlProp","csvTargetProp"].forEach(id=>{
+    const el = document.getElementById(id); if(el) el.innerHTML = propOpts;
+  });
+  document.getElementById("eProp").innerHTML = `<option value="Shared / Portfolio">Shared / Portfolio (Auto-Split)</option>` + propOpts;
+  document.getElementById("eCat").innerHTML = SCHED_E_CATS.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");
+}
+
+function renderBarChart(mInc, mExp){
+  const W=560, H=220, padL=44, padB=26, padT=14, pw=W-padL-10, ph=H-padT-padB;
+  const maxV = Math.max(1000, ...mInc, ...mExp)*1.12;
+  const bw = pw/12;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Monthly income and expenses bar chart">`;
+  for(let g=0;g<=4;g++){
+    const y = padT + ph - (ph*g/4);
+    const val = Math.round(maxV*g/4);
+    svg += `<line x1="${padL}" y1="${y}" x2="${W-10}" y2="${y}" stroke="var(--cream)" stroke-width="1"/>`;
+    svg += `<text x="${padL-6}" y="${y+3}" text-anchor="end" font-size="9.5" fill="var(--muted)">${state.curr}${val>=1000?(val/1000).toFixed(0)+"k":val}</text>`;
+  }
+  MONTHS.forEach((m,i)=>{
+    const x = padL + i*bw + 4;
+    const w1 = (bw-10)/2;
+    const h1 = (mInc[i]/maxV)*ph, h2 = (mExp[i]/maxV)*ph;
+    svg += `<rect x="${x}" y="${padT+ph-h1}" width="${w1}" height="${Math.max(1,h1)}" rx="2.5" fill="var(--pine)"/>`;
+    svg += `<rect x="${x+w1+2}" y="${padT+ph-h2}" width="${w1}" height="${Math.max(1,h2)}" rx="2.5" fill="var(--gold)"/>`;
+    svg += `<text x="${x+w1}" y="${H-8}" text-anchor="middle" font-size="9.5" fill="var(--muted)">${m}</text>`;
+  });
+  svg += `</svg><div style="display:flex;gap:14px;font-size:11.5px;margin-top:6px;color:var(--muted)"><span><span class="dot" style="background:var(--pine)"></span> Net Income</span><span><span class="dot" style="background:var(--gold)"></span> Operating Expenses</span></div>`;
+  document.getElementById("barChartBox").innerHTML = svg;
+}
+
+function renderDonut(byCat){
+  const entries = Object.entries(byCat).filter(([k,v])=>v>0 && k!=="Line 18: Depreciation" && k!=="CapEx (Capital Improvement)").sort((a,b)=>b[1]-a[1]).slice(0,6);
+  const total = entries.reduce((s,[,v])=>s+v,0) || 1;
+  const cols = ["#12352B","#C69749","#1F5444","#B8523F","#5E856F","#6E8B82"];
+  const R=54, C=2*Math.PI*R;
+  let offset = 0, arcs = "", leg = "";
+  entries.forEach(([k,v],i)=>{
+    const dash = (v/total)*C;
+    const clr = cols[i%cols.length];
+    arcs += `<circle cx="72" cy="72" r="${R}" fill="none" stroke="${clr}" stroke-width="22" stroke-dasharray="${dash} ${C-dash}" stroke-dashoffset="${-offset}"/>`;
+    offset += dash;
+    leg += `<div class="leg-item"><span class="dot" style="background:${clr}"></span><span>${esc(k.replace(/^Line \d+:\s*/,""))}: <strong>${fmt(v)}</strong> (${Math.round(v/total*100)}%)</span></div>`;
+  });
+  if(!entries.length){
+    arcs = `<circle cx="72" cy="72" r="${R}" fill="none" stroke="var(--cream)" stroke-width="22"/>`;
+    leg = `<span style="color:var(--muted)">No expenses logged yet.</span>`;
+  }
+  document.getElementById("donutBox").innerHTML = `<svg width="144" height="144" viewBox="0 0 144 144" style="transform:rotate(-90deg)">${arcs}</svg>`;
+  document.getElementById("donutLegend").innerHTML = leg;
+}
+
+function renderAll(){
+  renderDropdowns();
+  document.getElementById("currSel").value = state.curr;
+  document.getElementById("inclMilesChk").checked = !!state.inclMiles;
+  document.getElementById("mileRateIn").value = state.mileRate;
+  document.getElementById("modeCashBtn").classList.toggle("active", !state.strSplit);
+  document.getElementById("modeSplitBtn").classList.toggle("active", !!state.strSplit);
+  document.getElementById("chartModeTag").textContent = state.strSplit ? "Prorated STR Nights" : "Cash Basis";
+  document.getElementById("scopeBadge").textContent = state.filterProp==="ALL" ? `Full Portfolio (${state.props.length} Properties)` : `1-Property Mode: ${state.filterProp}`;
+
+  const st = computeStats();
+  document.getElementById("dashKpis").innerHTML = [
+    ["Effective Income", fmt(st.netIncome), "After platform fees", "pine"],
+    ["Operating Expenses", fmt(st.totalOpEx), "Sched E deductible OpEx", "gold"],
+    ["Net Operating Income", fmt(st.noi), `${(st.capRate*100).toFixed(1)}% Cap Rate`, "pine"],
+    ["Annual Cash Flow", fmt(st.cashFlow), "After full Mortgage P&I", st.cashFlow>=0?"pine":"terra"],
+    ["IRS Sched E Net", fmt(st.schedENet), `Incl. ${fmt(st.dep)} deprec.`, "gold"],
+    ["CapEx Added", fmt(st.totalCapEx), "Depreciable basis", "pine"]
+  ].map(([l,v,s,c])=>`<div class="kpi"><div class="kpi-h ${c}">${l}</div><div class="kpi-v">${v}</div><div class="kpi-s">${s}</div></div>`).join("");
+
+  const lateCount = state.income.filter(r=>r.status==="Late / Overdue").length + state.tenants.filter(t=>t.status==="Late >5 Days").length;
+  const openMnt = state.maint.filter(m=>m.status!=="Completed").length;
+  document.getElementById("dashAlerts").innerHTML = `
+    <div class="alert-item"><span>Overdue Rent Alerts</span><span class="badge ${lateCount?"b-terra":"b-pine"}">${lateCount} Flagged</span></div>
+    <div class="alert-item"><span>Open Maintenance Orders</span><span class="badge ${openMnt?"b-gold":"b-pine"}">${openMnt} Active</span></div>
+    <div class="alert-item"><span>IRS Mileage Deduction (${st.totalMiles} mi)</span><span class="badge b-pine">${fmt2(st.mileDeduction)}</span></div>
+  `;
+
+  renderBarChart(st.mInc, st.mExp);
+  renderDonut(st.byCat);
+
+  // Snapshot Table
+  const snapProps = state.filterProp==="ALL" ? state.props : state.props.filter(p=>p.name===state.filterProp);
+  document.getElementById("snapTable").innerHTML = `<thead><tr><th>Property</th><th>Strategy</th><th class="num">Doors</th><th class="num">Net Income</th><th class="num">OpEx + Shared</th><th class="num">NOI</th><th class="num">Cash Flow</th><th class="num">Cap Rate</th></tr></thead><tbody>` +
+    snapProps.map(p=>{
+      const inc = state.income.filter(r=>r.prop===p.name).reduce((s,r)=>s+(Number(r.base)||0)+(Number(r.clean)||0)-(Number(r.fee)||0),0);
+      const dirExp = state.expenses.filter(e=>e.prop===p.name && e.cat!=="CapEx (Capital Improvement)" && e.cat!=="Line 18: Depreciation").reduce((s,e)=>s+(Number(e.amt)||0),0);
+      const shPool = state.expenses.filter(e=>e.prop==="Shared / Portfolio").reduce((s,e)=>s+(Number(e.amt)||0),0);
+      const sh = p.status==="Active" ? shPool*((Number(p.doors)||1)/activeDoorsTotal()) : 0;
+      const mi = state.expenses.filter(e=>e.prop===p.name && e.cat==="Line 12: Mortgage Interest").reduce((s,e)=>s+(Number(e.amt)||0),0);
+      const noi = inc - dirExp - sh;
+      const cf = noi + mi - (Number(p.mort)||0)*12;
+      const cr = p.basis>0 ? (noi/p.basis)*100 : 0;
+      return `<tr><td data-label="Property"><strong>${esc(p.name)}</strong></td><td data-label="Strategy">${esc(p.type)}</td><td class="num" data-label="Doors">${p.doors}</td><td class="num" data-label="Net Income">${fmt(inc)}</td><td class="num" data-label="OpEx">${fmt(dirExp+sh)}</td><td class="num" data-label="NOI"><strong>${fmt(noi)}</strong></td><td class="num" data-label="Cash Flow" style="color:${cf>=0?"var(--pine)":"var(--terra)"}"><strong>${fmt(cf)}</strong></td><td class="num" data-label="Cap Rate">${cr.toFixed(1)}%</td></tr>`;
+    }).join("") + `</tbody>`;
+
+  // Income Panel
+  const incRows = state.filterProp==="ALL" ? state.income : state.income.filter(r=>r.prop===state.filterProp);
+  document.getElementById("incKpis").innerHTML = `
+    <div class="kpi"><div class="kpi-h pine">Gross Bookings &amp; Rent</div><div class="kpi-v">${fmt(st.grossRents)}</div><div class="kpi-s">${incRows.length} entries</div></div>
+    <div class="kpi"><div class="kpi-h gold">Platform Host Fees</div><div class="kpi-v">${fmt(st.platformFees)}</div><div class="kpi-s">Deductible Line 8</div></div>
+    <div class="kpi"><div class="kpi-h pine">Net Payout Received</div><div class="kpi-v">${fmt(st.netIncome)}</div><div class="kpi-s">Effective cash received</div></div>
+  `;
+  document.getElementById("incTable").innerHTML = `<thead><tr><th>Check-In</th><th>Check-Out</th><th>Property</th><th>Channel</th><th>Tenant / Guest</th><th class="num">Gross</th><th class="num">Host Fee</th><th class="num">Net Payout</th><th>Status</th><th></th></tr></thead><tbody>` +
+    incRows.slice().reverse().map(r=>{
+      const idx = state.income.indexOf(r);
+      const g = (Number(r.base)||0)+(Number(r.clean)||0);
+      const n = g-(Number(r.fee)||0);
+      const bc = r.status==="Paid"?"b-pine":(r.status==="Pending"?"b-gold":"b-terra");
+      return `<tr><td data-label="Check-In">${esc(r.in)}</td><td data-label="Check-Out">${esc(r.out||"—")}</td><td data-label="Property">${esc(r.prop)}</td><td data-label="Channel">${esc(r.chan)}</td><td data-label="Guest">${esc(r.guest)}</td><td class="num" data-label="Gross">${fmt2(g)}</td><td class="num" data-label="Fee">${fmt2(r.fee)}</td><td class="num" data-label="Net"><strong>${fmt2(n)}</strong></td><td data-label="Status"><span class="badge ${bc}">${esc(r.status)}</span></td><td><button type="button" class="del-btn" onclick="delInc(${idx})" aria-label="Delete income">&times;</button></td></tr>`;
+    }).join("") + `</tbody>`;
+
+  // Expenses Panel
+  const expRows = state.filterProp==="ALL" ? state.expenses : state.expenses.filter(e=>e.prop===state.filterProp || e.prop==="Shared / Portfolio");
+  document.getElementById("expKpis").innerHTML = `
+    <div class="kpi"><div class="kpi-h pine">Deductible OpEx</div><div class="kpi-v">${fmt(st.totalOpEx)}</div><div class="kpi-s">Schedule E Lines 5–19</div></div>
+    <div class="kpi"><div class="kpi-h gold">Capital Impr. (CapEx)</div><div class="kpi-v">${fmt(st.totalCapEx)}</div><div class="kpi-s">Added to asset basis</div></div>
+  `;
+  document.getElementById("expTable").innerHTML = `<thead><tr><th>Date</th><th>Property</th><th>Schedule E Line</th><th>Vendor</th><th>Description</th><th class="num">Amount</th><th></th></tr></thead><tbody>` +
+    expRows.slice().reverse().map(e=>{
+      const idx = state.expenses.indexOf(e);
+      return `<tr><td data-label="Date">${esc(e.date)}</td><td data-label="Property">${esc(e.prop)}</td><td data-label="Category"><span class="badge b-pine">${esc(e.cat)}</span></td><td data-label="Vendor">${esc(e.vend)}</td><td data-label="Notes">${esc(e.desc)}</td><td class="num" data-label="Amount"><strong>${fmt2(e.amt)}</strong></td><td><button type="button" class="del-btn" onclick="delExp(${idx})" aria-label="Delete expense">&times;</button></td></tr>`;
+    }).join("") + `</tbody>`;
+
+  // Schedule E Panel
+  document.getElementById("schKpis").innerHTML = `
+    <div class="kpi"><div class="kpi-h pine">Line 3: Gross Rents</div><div class="kpi-v">${fmt2(st.grossRents)}</div><div class="kpi-s">Scope: ${esc(state.filterProp)}</div></div>
+    <div class="kpi"><div class="kpi-h gold">Line 20: Total Expenses</div><div class="kpi-v">${fmt2(st.schedEExpenses)}</div><div class="kpi-s">Incl. Fees + Mileage</div></div>
+    <div class="kpi"><div class="kpi-h pine">Line 18: Depreciation</div><div class="kpi-v">${fmt2(st.dep)}</div><div class="kpi-s">27.5 / 39 Yr Basis</div></div>
+    <div class="kpi"><div class="kpi-h gold">Line 22: Taxable Net</div><div class="kpi-v">${fmt2(st.schedENet)}</div><div class="kpi-s">CPA-Ready Bottom Line</div></div>
+  `;
+  let schRowsHtml = `<tr><td><strong>Line 3</strong></td><td><strong>Rents Received (Gross LTR + STR)</strong></td><td class="num"><strong>${fmt2(st.grossRents)}</strong></td><td>Gross rents + cleaning fees</td></tr>`;
+  SCHED_E_CATS.filter(c=>c!=="Line 18: Depreciation" && c!=="CapEx (Capital Improvement)").forEach(cat=>{
+    let val = st.byCat[cat]||0;
+    let note = "Direct + Allocated Shared";
+    if(cat==="Line 6: Auto & Travel" && state.inclMiles){ val += st.mileDeduction; note = "Includes IRS Mileage Log"; }
+    if(cat==="Line 8: Commissions"){ val += st.platformFees; note = "Includes Airbnb/VRBO Host Fees"; }
+    const [ln, nm] = cat.split(": ");
+    schRowsHtml += `<tr><td><strong>${esc(ln)}</strong></td><td>${esc(nm)}</td><td class="num">${fmt2(val)}</td><td style="color:var(--muted)">${note}</td></tr>`;
+  });
+  schRowsHtml += `<tr style="background:var(--cream)"><td><strong>Line 20</strong></td><td><strong>Total Deductible Expenses (Excl. Depr.)</strong></td><td class="num"><strong>${fmt2(st.schedEExpenses)}</strong></td><td>Sum of Lines 5–19</td></tr>`;
+  schRowsHtml += `<tr><td><strong>Line 18</strong></td><td>Depreciation Allowance</td><td class="num">${fmt2(st.dep)}</td><td style="color:var(--muted)">27.5-Yr / 39-Yr Basis</td></tr>`;
+  schRowsHtml += `<tr style="background:var(--pine-sf)"><td><strong>Line 22</strong></td><td><strong>NET SCHEDULE E TAXABLE INCOME / (LOSS)</strong></td><td class="num"><strong>${fmt2(st.schedENet)}</strong></td><td><strong>Ready for Form 1040</strong></td></tr>`;
+  document.getElementById("schTable").innerHTML = `<thead><tr><th>IRS Line</th><th>Schedule E Category</th><th class="num">Amount</th><th>Tax Mapping Note</th></tr></thead><tbody>${schRowsHtml}</tbody>`;
+
+  // Properties Panel
+  document.getElementById("propTable").innerHTML = `<thead><tr><th>ID</th><th>Nickname</th><th>Strategy</th><th class="num">Doors</th><th class="num">Basis</th><th class="num">Cash In</th><th class="num">Mo. P&amp;I</th><th class="num">Ann. Depr.</th><th></th></tr></thead><tbody>` +
+    state.props.map((p,idx)=>`<tr><td data-label="ID">${esc(p.id)}</td><td data-label="Name"><strong>${esc(p.name)}</strong></td><td data-label="Strategy">${esc(p.type)}</td><td class="num" data-label="Doors">${p.doors}</td><td class="num" data-label="Basis">${fmt(p.basis)}</td><td class="num" data-label="Cash">${fmt(p.cash)}</td><td class="num" data-label="P&I">${fmt(p.mort)}</td><td class="num" data-label="Depr">${fmt(p.dep)}</td><td><button type="button" class="del-btn" onclick="delProp(${idx})" aria-label="Delete property">&times;</button></td></tr>`).join("") + `</tbody>`;
+
+  // Tenants & Maint Panel
+  document.getElementById("tenTable").innerHTML = `<thead><tr><th>Unit</th><th>Tenant</th><th>Lease End</th><th class="num">Rent</th><th class="num">Deposit</th><th>Status (Click to Toggle)</th><th></th></tr></thead><tbody>` +
+    state.tenants.map((t,idx)=>{
+      const cls = t.status==="Current"?"b-pine":(t.status==="Grace Period"?"b-gold":"b-terra");
+      return `<tr><td data-label="Unit">${esc(t.prop)}</td><td data-label="Tenant"><strong>${esc(t.name)}</strong></td><td data-label="Lease End">${esc(t.end)}</td><td class="num" data-label="Rent">${fmt(t.rent)}</td><td class="num" data-label="Deposit">${fmt(t.dep)}</td><td data-label="Status"><button type="button" class="badge ${cls}" style="border:none;cursor:pointer" onclick="cycleTenant(${idx})">${esc(t.status)}</button></td><td><button type="button" class="del-btn" onclick="delTenant(${idx})" aria-label="Delete tenant">&times;</button></td></tr>`;
+    }).join("") + `</tbody>`;
+
+  document.getElementById("mntTable").innerHTML = `<thead><tr><th>Date</th><th>Property</th><th>Work Order</th><th>Tax Class</th><th class="num">Cost</th><th>Status</th><th></th></tr></thead><tbody>` +
+    state.maint.map((m,idx)=>`<tr><td data-label="Date">${esc(m.date)}</td><td data-label="Property">${esc(m.prop)}</td><td data-label="Issue">${esc(m.issue)}</td><td data-label="Tax Class">${esc(m.cls)}</td><td class="num" data-label="Cost">${fmt2(m.cost)}</td><td data-label="Status"><span class="badge ${m.status==="Completed"?"b-pine":"b-terra"}">${esc(m.status)}</span></td><td><button type="button" class="del-btn" onclick="delMaint(${idx})" aria-label="Delete work order">&times;</button></td></tr>`).join("") + `</tbody>`;
+
+  // Mileage Panel
+  document.getElementById("milKpis").innerHTML = `
+    <div class="kpi"><div class="kpi-h pine">Total Business Trips</div><div class="kpi-v">${state.miles.length}</div><div class="kpi-s">IRS audit-ready log</div></div>
+    <div class="kpi"><div class="kpi-h gold">Deductible Miles</div><div class="kpi-v">${st.totalMiles}</div><div class="kpi-s">@ ${fmt2(state.mileRate)} / mile</div></div>
+    <div class="kpi"><div class="kpi-h pine">Schedule E Line 6 Credit</div><div class="kpi-v">${fmt2(st.mileDeduction)}</div><div class="kpi-s">${state.inclMiles?"Included in Sched E":"Excluded"}</div></div>
+  `;
+  document.getElementById("milTable").innerHTML = `<thead><tr><th>Date</th><th>Property</th><th>Purpose</th><th>Route</th><th class="num">Miles</th><th class="num">Deduction</th><th></th></tr></thead><tbody>` +
+    state.miles.map((m,idx)=>`<tr><td data-label="Date">${esc(m.date)}</td><td data-label="Property">${esc(m.prop)}</td><td data-label="Purpose">${esc(m.purpose)}</td><td data-label="Route">${esc(m.route)}</td><td class="num" data-label="Miles">${m.miles}</td><td class="num" data-label="Deduction"><strong>${fmt2(m.miles*state.mileRate)}</strong></td><td><button type="button" class="del-btn" onclick="delMile(${idx})" aria-label="Delete trip">&times;</button></td></tr>`).join("") + `</tbody>`;
+
+  // STR Occupancy & ADR Panel (Always Prorated Across Months!)
+  const strRows = (state.filterProp==="ALL" ? state.income : state.income.filter(r=>r.prop===state.filterProp)).filter(r=>r.out);
+  const strMoNts = Array(12).fill(0), strMoRev = Array(12).fill(0);
+  strRows.forEach(r=>{
+    const d1 = new Date(r.in+"T00:00:00"), d2 = new Date(r.out+"T00:00:00");
+    const nts = Math.max(1, Math.round((d2-d1)/86400000));
+    const net = (Number(r.base)||0)+(Number(r.clean)||0)-(Number(r.fee)||0);
+    for(let k=0;k<nts;k++){
+      const dt = new Date(d1.getTime()+k*86400000);
+      const m = dt.getMonth();
+      if(m>=0&&m<12){ strMoNts[m]+=1; strMoRev[m]+=net/nts; }
+    }
+  });
+  const strPropCnt = state.filterProp==="ALL" ? Math.max(1,state.props.filter(p=>p.type.includes("STR")||p.type.includes("Airbnb")).length) : 1;
+  const daysInMo = [31,28,31,30,31,30,31,31,30,31,30,31];
+  const totStrNts = strMoNts.reduce((a,b)=>a+b,0);
+  const totStrRev = strMoRev.reduce((a,b)=>a+b,0);
+  const totAvail = daysInMo.reduce((a,b)=>a+b,0)*strPropCnt;
+  const dirRev = strRows.filter(r=>r.chan==="Direct Booking").reduce((s,r)=>s+(Number(r.base)||0)+(Number(r.clean)||0)-(Number(r.fee)||0),0);
+  document.getElementById("strKpis").innerHTML = `
+    <div class="kpi"><div class="kpi-h pine">Booked Nights</div><div class="kpi-v">${totStrNts}</div><div class="kpi-s">Out of ${totAvail} avail. nights</div></div>
+    <div class="kpi"><div class="kpi-h gold">Occupancy %</div><div class="kpi-v">${((totStrNts/totAvail)*100).toFixed(1)}%</div><div class="kpi-s">Cross-month prorated</div></div>
+    <div class="kpi"><div class="kpi-h pine">Avg Daily Rate (ADR)</div><div class="kpi-v">${fmt2(totStrNts?totStrRev/totStrNts:0)}</div><div class="kpi-s">Net STR revenue / night</div></div>
+    <div class="kpi"><div class="kpi-h gold">RevPAR</div><div class="kpi-v">${fmt2(totStrRev/totAvail)}</div><div class="kpi-s">Revenue per avail. night</div></div>
+    <div class="kpi"><div class="kpi-h pine">Direct Share</div><div class="kpi-v">${totStrRev?((dirRev/totStrRev)*100).toFixed(1):"0.0"}%</div><div class="kpi-s">0% platform host fees</div></div>
+  `;
+  document.getElementById("strMoTable").innerHTML = `<thead><tr><th>Month</th><th class="num">Booked Nts</th><th class="num">Occ %</th><th class="num">Prorated Rev</th><th class="num">ADR</th></tr></thead><tbody>` +
+    MONTHS.map((m,i)=>{
+      const av = daysInMo[i]*strPropCnt, occ = (strMoNts[i]/av)*100, adr = strMoNts[i]?strMoRev[i]/strMoNts[i]:0;
+      return `<tr><td data-label="Month"><strong>${m}</strong></td><td class="num" data-label="Nights">${strMoNts[i]}</td><td class="num" data-label="Occ %">${occ.toFixed(1)}%</td><td class="num" data-label="Rev"><strong>${fmt(strMoRev[i])}</strong></td><td class="num" data-label="ADR">${fmt2(adr)}</td></tr>`;
+    }).join("") + `</tbody>`;
+  const chList = ["Airbnb","VRBO","Direct Booking","Long-Term Rent"];
+  const allIncForCh = state.filterProp==="ALL" ? state.income : state.income.filter(r=>r.prop===state.filterProp);
+  document.getElementById("strChTable").innerHTML = `<thead><tr><th>Channel</th><th class="num">Entries</th><th class="num">Gross</th><th class="num">Fees</th><th class="num">Net Payout</th></tr></thead><tbody>` +
+    chList.map(ch=>{
+      const sub = allIncForCh.filter(r=>r.chan===ch);
+      const gr = sub.reduce((s,r)=>s+(Number(r.base)||0)+(Number(r.clean)||0),0);
+      const fe = sub.reduce((s,r)=>s+(Number(r.fee)||0),0);
+      return `<tr><td data-label="Channel"><strong>${ch}</strong></td><td class="num" data-label="Count">${sub.length}</td><td class="num" data-label="Gross">${fmt(gr)}</td><td class="num" data-label="Fees">${fmt2(fe)}</td><td class="num" data-label="Net"><strong>${fmt(gr-fe)}</strong></td></tr>`;
+    }).join("") + `</tbody>`;
+
+  renderDealAnalyzer();
+}
+
+function renderDealAnalyzer(){
+  const price = +dPrice.value||0, downPct = (+dDown.value||0)/100, rehab = +dRehab.value||0;
+  const rate = (+dRate.value||0)/100, term = Math.max(1,+dTerm.value||30), rentMo = +dRent.value||0;
+  const vac = (+dVac.value||0)/100, taxIns = +dTaxIns.value||0, maint = +dMaint.value||0, mgmt = (+dMgmt.value||0)/100;
+  const cashIn = price*downPct + rehab, loan = price*(1-downPct);
+  const mr = rate/12, n = term*12;
+  const pmt = loan<=0 ? 0 : (mr<=0 ? loan/n : loan*(mr*Math.pow(1+mr,n))/(Math.pow(1+mr,n)-1));
+  const effAnn = rentMo*12*(1-vac);
+  const opEx = taxIns + maint + effAnn*mgmt;
+  const noi = effAnn - opEx;
+  const annCF = noi - pmt*12;
+  const cap = price>0 ? (noi/price)*100 : 0;
+  const coc = cashIn>0 ? (annCF/cashIn)*100 : 0;
+  const dscr = (pmt*12)>0 ? noi/(pmt*12) : 0;
+  const verdict = (dscr>=1.25 && coc>=8) ? ["STRONG BUY (DSCR >= 1.25x)","pine"] : (annCF>=0 ? ["CASH FLOWING","gold"] : ["NEGATIVE CASH FLOW","terra"]);
+  document.getElementById("dealKpis").innerHTML = `
+    <div class="kpi"><div class="kpi-h pine">Total Cash Needed</div><div class="kpi-v">${fmt(cashIn)}</div><div class="kpi-s">Loan: ${fmt(loan)}</div></div>
+    <div class="kpi"><div class="kpi-h gold">Monthly Cash Flow</div><div class="kpi-v">${fmt2(annCF/12)}</div><div class="kpi-s">${fmt(annCF)}/yr after ${fmt2(pmt)}/mo P&amp;I</div></div>
+    <div class="kpi"><div class="kpi-h pine">Cap Rate / CoC ROI</div><div class="kpi-v">${cap.toFixed(1)}% / ${coc.toFixed(1)}%</div><div class="kpi-s">NOI: ${fmt(noi)}/yr</div></div>
+    <div class="kpi"><div class="kpi-h ${verdict[1]}">DSCR: ${dscr.toFixed(2)}x</div><div class="kpi-v" style="font-size:16px">${verdict[0]}</div><div class="kpi-s">1% Rule: ${price>0?((rentMo/price)*100).toFixed(2):"0.00"}%</div></div>
+  `;
+  document.getElementById("dealSummaryBox").innerHTML = `<div class="alert-item"><span>Effective Annual Income: <strong>${fmt(effAnn)}</strong> &bull; Operating Expenses: <strong>${fmt(opEx)}</strong> &bull; Annual Debt Service: <strong>${fmt(pmt*12)}</strong></span><span class="badge b-${verdict[1]}">${verdict[0]}</span></div>`;
+}
+["dPrice","dDown","dRehab","dRate","dTerm","dRent","dVac","dTaxIns","dMaint","dMgmt"].forEach(id=>{
+  const el = document.getElementById(id); if(el) el.addEventListener("input", renderDealAnalyzer);
+});
+
+// Actions
+window.delInc = i => { state.income.splice(i,1); save(); renderAll(); };
+window.delExp = i => { state.expenses.splice(i,1); save(); renderAll(); };
+window.delProp = i => { state.props.splice(i,1); save(); renderAll(); };
+window.delTenant = i => { state.tenants.splice(i,1); save(); renderAll(); };
+window.delMaint = i => { state.maint.splice(i,1); save(); renderAll(); };
+window.delMile = i => { state.miles.splice(i,1); save(); renderAll(); };
+window.cycleTenant = i => {
+  const order = ["Current","Grace Period","Late >5 Days"];
+  const cur = order.indexOf(state.tenants[i].status);
+  state.tenants[i].status = order[(cur+1)%order.length];
+  save(); renderAll();
+};
+
+// Tabs
+function openTab(name){
+  document.querySelectorAll(".tab-btn").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id==="panel-"+name));
+}
+document.querySelectorAll(".tab-btn").forEach(b=>b.addEventListener("click",()=>openTab(b.dataset.tab)));
+
+// Top Controls & Filters
+document.getElementById("propFilter").addEventListener("change",e=>{ state.filterProp=e.target.value; save(); renderAll(); });
+document.getElementById("currSel").addEventListener("change",e=>{ state.curr=e.target.value; save(); renderAll(); });
+document.getElementById("inclMilesChk").addEventListener("change",e=>{ state.inclMiles=e.target.checked; save(); renderAll(); });
+document.getElementById("mileRateIn").addEventListener("change",e=>{ state.mileRate=parseFloat(e.target.value)||0.70; save(); renderAll(); });
+document.getElementById("modeCashBtn").addEventListener("click",()=>{ state.strSplit=false; save(); renderAll(); });
+document.getElementById("modeSplitBtn").addEventListener("click",()=>{ state.strSplit=true; save(); renderAll(); });
+
+// Theme Toggle following modern-web-guidance dark-mode-toggle
+function updateThemeLabel(){
+  const m = document.querySelector('meta[name="color-scheme"]').content;
+  const sysDark = matchMedia("(prefers-color-scheme: dark)").matches;
+  const active = m === "light dark" ? (sysDark ? "System (Dark)" : "System (Light)") : (m==="dark"?"Dark":"Light");
+  document.getElementById("themeBtn").textContent = "Theme: " + active;
+}
+document.getElementById("themeBtn").addEventListener("click",()=>{
+  const meta = document.querySelector('meta[name="color-scheme"]');
+  const sysDark = matchMedia("(prefers-color-scheme: dark)").matches;
+  const curIsDark = meta.content==="dark" || (meta.content==="light dark" && sysDark);
+  const target = curIsDark ? "light" : "dark";
+  const matchesSys = (target==="dark") === sysDark;
+  if(matchesSys){
+    try{ localStorage.removeItem("rental_suite_color_scheme"); }catch(e){}
+    meta.content = "light dark";
+  }else{
+    try{ localStorage.setItem("rental_suite_color_scheme", target); }catch(e){}
+    meta.content = target;
+  }
+  updateThemeLabel();
+});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", updateThemeLabel);
+
+// Forms
+document.getElementById("addIncForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  if(!checkDemoAddLimit()) return;
+  state.income.push({in:iIn.value,out:iOut.value,prop:iProp.value,chan:iChan.value,guest:iGuest.value,base:+iBase.value||0,clean:+iClean.value||0,fee:+iFee.value||0,status:iStat.value});
+  save(); renderAll(); e.target.reset();
+});
+document.getElementById("addExpForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  if(!checkDemoAddLimit()) return;
+  state.expenses.push({date:eDate.value,prop:eProp.value,cat:eCat.value,vend:eVend.value,desc:eDesc.value,amt:+eAmt.value||0});
+  save(); renderAll(); e.target.reset();
+});
+document.getElementById("addPropForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  if(!checkDemoAddLimit()) return;
+  state.props.push({id:`P${String(state.props.length+1).padStart(2,"0")}`,name:pName.value,type:pType.value,doors:+pDoors.value||1,basis:+pBasis.value||0,cash:+pCash.value||0,mort:+pMort.value||0,dep:+pDep.value||0,status:"Active"});
+  save(); renderAll(); e.target.reset();
+});
+document.getElementById("addTenForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  if(!checkDemoAddLimit()) return;
+  state.tenants.push({prop:tProp.value,name:tName.value,end:tEnd.value,rent:+tRent.value||0,dep:+tDep.value||0,status:tStat.value});
+  save(); renderAll(); e.target.reset();
+});
+document.getElementById("addMntForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  if(!checkDemoAddLimit()) return;
+  state.maint.push({date:mDate.value,prop:mProp.value,issue:mIssue.value,cost:+mCost.value||0,cls:mClass.value,status:mStat.value});
+  save(); renderAll(); e.target.reset();
+});
+document.getElementById("addMilForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  if(!checkDemoAddLimit()) return;
+  state.miles.push({date:mlDate.value,prop:mlProp.value,purpose:mlPurp.value,route:mlRoute.value,miles:+mlMiles.value||0});
+  save(); renderAll(); e.target.reset();
+});
+
+// Dialogs + Light Dismiss Fallback
+const csvDlg = document.getElementById("csvModal");
+const resetDlg = document.getElementById("resetModal");
+if(!("closedBy" in HTMLDialogElement.prototype)){
+  for(const dlg of [csvDlg, resetDlg]){
+    let pressedOut = false;
+    const isOut = e => { const r = dlg.getBoundingClientRect(); return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom; };
+    dlg.addEventListener("pointerdown", e => { pressedOut = isOut(e); });
+    dlg.addEventListener("pointerup", e => { if(pressedOut && isOut(e)) dlg.close(); });
+  }
+}
+document.getElementById("openCsvBtn").addEventListener("click", ()=>csvDlg.showModal());
+document.getElementById("openCsvBtn2").addEventListener("click", ()=>csvDlg.showModal());
+document.getElementById("closeCsvBtn").addEventListener("click", ()=>csvDlg.close());
+document.getElementById("fillSampleCsvBtn").addEventListener("click", ()=>{
+  csvPasteArea.value = "Start Date,End Date,Guest,Gross,Cleaning,Host Fee\n2027-03-28,2027-04-02,E. Reynolds,1680,165,55.35\n2027-04-16,2027-04-20,M. Ortiz,1320,165,44.55";
+});
+document.getElementById("csvFileIn").addEventListener("change", e=>{
+  const f = e.target.files[0]; if(!f) return;
+  const rd = new FileReader(); rd.onload = ev => { csvPasteArea.value = ev.target.result; }; rd.readAsText(f);
+});
+document.getElementById("runCsvImportBtn").addEventListener("click", ()=>{
+  if(IS_DEMO){ csvDlg.close(); demoLock("Bulk Airbnb / VRBO CSV Import"); return; }
+  const lines = csvPasteArea.value.trim().split(/\r?\n/).filter(Boolean);
+  let added = 0;
+  lines.forEach((ln, idx)=>{
+    const cols = ln.split(",").map(s=>s.trim().replace(/^"|"$/g,""));
+    if(idx===0 && isNaN(parseFloat(cols[3]))) return; // skip header
+    if(cols.length >= 4){
+      state.income.push({
+        in: cols[0].slice(0,10), out: (cols[1]||"").slice(0,10),
+        prop: csvTargetProp.value, chan: csvChannel.value,
+        guest: cols[2] || "Imported Guest",
+        base: parseFloat(cols[3])||0, clean: parseFloat(cols[4])||0, fee: parseFloat(cols[5])||0,
+        status: "Paid"
+      });
+      added++;
+    }
+  });
+  save(); renderAll(); csvDlg.close();
+  if(added) openTab("income");
+});
+
+document.getElementById("openResetBtn").addEventListener("click", ()=>{ if(IS_DEMO){ demoLock("Blank Portfolio Template"); return; } resetDlg.showModal(); });
+resetDlg.addEventListener("close", ()=>{
+  if(resetDlg.returnValue==="confirm"){
+    state = {curr:state.curr,mileRate:0.70,inclMiles:true,strSplit:false,filterProp:"ALL",props:[{id:"P01",name:"My First Rental",type:"Long-Term",doors:1,basis:250000,cash:50000,mort:1400,dep:7200,status:"Active"}],income:[],expenses:[],tenants:[],maint:[],miles:[]};
+    save(); renderAll();
+  }
+  resetDlg.returnValue = "";
+});
+document.getElementById("loadSampleBtn").addEventListener("click", ()=>{ state = getSampleState(); demoAddedCount = 0; save(); renderAll(); showDemoToast("✨ Demo portfolio reloaded!"); });
+document.getElementById("exportBtn").addEventListener("click", ()=>{
+  if(IS_DEMO){ demoLock("JSON Backup Export"); return; }
+  const blob = new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "Rental_Suite_Backup_2027.json"; a.click();
+});
+document.getElementById("importJsonIn").addEventListener("change", e=>{
+  if(IS_DEMO){ demoLock("Backup Restore"); return; }
+  const f = e.target.files[0]; if(!f) return;
+  const rd = new FileReader(); rd.onload = ev => { try{ state = JSON.parse(ev.target.result); save(); renderAll(); }catch(err){ alert("Invalid JSON backup"); } }; rd.readAsText(f);
+});
+
+// URL Params for deterministic captures (?tab=...&prop=...&split=1)
+const qp = new URLSearchParams(location.search);
+if(qp.get("prop")) state.filterProp = qp.get("prop");
+if(qp.get("split")==="1") state.strSplit = true;
+renderAll();
+updateThemeLabel();
+if(qp.get("tab")) openTab(qp.get("tab"));
+if(qp.get("modal")==="csv") csvDlg.showModal();
+</script>
+</body>
+</html>
